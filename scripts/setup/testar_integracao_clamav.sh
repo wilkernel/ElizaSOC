@@ -33,9 +33,9 @@ fi
 echo ""
 
 # Testar módulo Python
-echo "Testando módulo Python clamav_scanner.py..."
+echo "Testando o scanner via src.presentation.cli.scan_file..."
 cd "$SCRIPT_DIR/../.."
-result=$(python3 clamav_scanner.py "$TEST_FILE" 2>&1)
+result=$(python3 -m src.presentation.cli.scan_file "$TEST_FILE" 2>&1)
 echo "$result" | head -15
 
 # Verificar se foi detectado
@@ -82,4 +82,4 @@ echo ""
 echo " Próximos passos:"
 echo "  1. Verificar estatísticas em: http://localhost:5000"
 echo "  2. Ver vírus detectados: http://localhost:5000/api/viruses"
-echo "  3. Iniciar monitoramento automático: bash auto_scan_files.sh &"
+echo "  3. Iniciar monitoramento automático: bash scripts/ops/auto_scan_files.sh &"

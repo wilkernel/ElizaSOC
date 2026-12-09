@@ -1,13 +1,35 @@
 """
 Implementação ResponseAutomation - Resposta automatizada a incidentes
 """
-import subprocess
+import ipaddress
+import logging
 import os
-from typing import Dict, Any
+import shutil
+import subprocess
+from typing import Any
 
+from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
+from src.domain.entities.file_scan import FileScanResult
 from src.domain.services.response_automation import ResponseAutomation
-from src.domain.entities.alert import Alert, AlertSeverity, AlertCategory
-from src.domain.entities.file_scan import FileScanResult, ScanStatus
+
+logger = logging.getLogger(__name__)
+
+
+def parse_blockable_ip(value: str) -> str | None:
+    """
+    Valida um alvo de bloqueio vindo de um alerta.
+
+    Aceita apenas um endereço IP único (nunca uma rede como 0.0.0.0/0) e recusa
+    endereços que derrubariam o próprio host: loopback, não especificado,
+    multicast e link-local. Retorna o IP normalizado ou None se for inválido.
+    """
+    try:
+        ip = ipaddress.ip_address(str(value).strip())
+    except ValueError:
+        return None
+    if ip.is_loopback or ip.is_unspecified or ip.is_multicast or ip.is_link_local:
+        return None
+    return str(ip)
 
 
 class SimpleResponseAutomation(ResponseAutomation):
@@ -27,8 +49,16 @@ class SimpleResponseAutomation(ResponseAutomation):
         self.blocked_ips = set()
         self.blocked_domains = set()
         self.isolated_endpoints = set()
+
+    @staticmethod
+    def _iptables(*args: str) -> None:
+        """Executa o iptables pelo caminho absoluto, sem shell."""
+        binary = shutil.which('iptables')
+        if binary is None:
+            raise FileNotFoundError('iptables não encontrado')
+        subprocess.run([binary, *args], check=True, capture_output=True)  # noqa: S603
     
-    def handle_alert(self, alert: Alert) -> Dict[str, Any]:
+    def handle_alert(self, alert: Alert) -> dict[str, Any]:
         """
         Processa resposta automatizada para um alerta
         
@@ -82,18 +112,20 @@ class SimpleResponseAutomation(ResponseAutomation):
         Returns:
             True se bem-sucedido
         """
-        if ip in self.blocked_ips:
+        target = parse_blockable_ip(ip)
+        if target is None:
+            logger.warning("Bloqueio recusado: alvo inválido ou protegido %r", ip)
+            return False
+
+        if target in self.blocked_ips:
             return True  # Já bloqueado
-        
+        ip = target
+
         try:
             # Bloquear via iptables (requer permissões)
             # Em produção, usar gerenciamento de firewall apropriado
             if os.geteuid() == 0:  # Executando como root
-                subprocess.run(
-                    ['iptables', '-A', 'INPUT', '-s', ip, '-j', 'DROP'],
-                    check=True,
-                    capture_output=True,
-                )
+                self._iptables('-A', 'INPUT', '-s', ip, '-j', 'DROP')
             
             self.blocked_ips.add(ip)
             
@@ -172,8 +204,8 @@ class SimpleResponseAutomation(ResponseAutomation):
             # Mover para quarentena
             os.makedirs(self.quarantine_dir, exist_ok=True)
             
-            from datetime import datetime
             import shutil
+            from datetime import datetime
             
             timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
             quarantine_filename = f"{timestamp}_{scan_result.file_hash[:16]}_{scan_result.filename}"
@@ -209,22 +241,17 @@ class SimpleResponseAutomation(ResponseAutomation):
         """
         if endpoint_id in self.isolated_endpoints:
             return True
-        
+
+        target = parse_blockable_ip(endpoint_id)
+
         try:
-            # Isolar via iptables (bloquear todo tráfego exceto de/para administração)
-            if os.geteuid() == 0:  # Executando como root
+            # Isolar via iptables só quando o endpoint é um IP válido;
+            # identificadores como hostnames ficam apenas registrados.
+            if target is not None and os.geteuid() == 0:  # Executando como root
                 # Bloquear todo tráfego de saída do endpoint
-                subprocess.run(
-                    ['iptables', '-A', 'OUTPUT', '-s', endpoint_id, '-j', 'DROP'],
-                    check=True,
-                    capture_output=True,
-                )
-                # Bloquear todo tráfego de entrada para o endpoint (exceto admin)
-                subprocess.run(
-                    ['iptables', '-A', 'INPUT', '-d', endpoint_id, '-j', 'DROP'],
-                    check=True,
-                    capture_output=True,
-                )
+                self._iptables('-A', 'OUTPUT', '-s', target, '-j', 'DROP')
+                # Bloquear todo tráfego de entrada para o endpoint
+                self._iptables('-A', 'INPUT', '-d', target, '-j', 'DROP')
             
             self.isolated_endpoints.add(endpoint_id)
             

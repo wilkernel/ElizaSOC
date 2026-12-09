@@ -3,17 +3,40 @@ Controller de Dashboard - Compatibilidade com app.py original
 Para suportar o dashboard web que lê logs do Suricata
 """
 import json
+import logging
 import os
+import shutil
+import subprocess
 import time
+from collections import Counter, defaultdict
 from datetime import datetime, timedelta
-from collections import defaultdict, Counter
-from flask import Blueprint, jsonify, request, Response
+
+from flask import Blueprint, Response, jsonify
 
 # Path do arquivo de log do Suricata
 EVE_JSON_PATH = "/var/log/suricata/eve.json"
 
 dashboard_bp = Blueprint('dashboard', __name__)
 
+
+
+logger = logging.getLogger(__name__)
+
+
+def _suricata_is_active() -> bool:
+    """Consulta o systemd sem passar por shell."""
+    systemctl = shutil.which('systemctl')
+    if systemctl is None:
+        return False
+    try:
+        result = subprocess.run(  # noqa: S603
+            [systemctl, 'is-active', 'suricata'],
+            capture_output=True, text=True, timeout=5, check=False,
+        )
+    except (OSError, subprocess.SubprocessError):
+        logger.debug('Falha ao consultar o status do Suricata', exc_info=True)
+        return False
+    return result.stdout.strip() == 'active'
 
 def is_phishing_alert(signature):
     """Verifica se um alerta é relacionado a phishing/malware"""
@@ -39,7 +62,7 @@ def is_private_ip(ip):
         # 172.16.0.0/12
         if octets[0] == 172 and 16 <= octets[1] <= 31:
             return True
-    except:
+    except (ValueError, IndexError):
         pass
     return False
 
@@ -67,7 +90,7 @@ def parse_eve_json(file_path, limit=None, filter_phishing=False):
         return alerts, flows, dns_queries
     
     try:
-        with open(file_path, 'r', encoding='utf-8') as f:
+        with open(file_path, encoding='utf-8') as f:
             lines = f.readlines()
             # Ler apenas as últimas linhas para performance
             if limit:
@@ -111,9 +134,9 @@ def parse_eve_json(file_path, limit=None, filter_phishing=False):
                     continue
     
     except PermissionError:
-        pass
-    except Exception as e:
-        pass
+        logger.warning('Sem permissão para ler %s', file_path)
+    except Exception:
+        logger.exception('Erro ao processar %s', file_path)
     
     return alerts, flows, dns_queries
 
@@ -153,7 +176,7 @@ def get_statistics():
             dt = datetime.fromisoformat(alert['timestamp'].replace('Z', '+00:00'))
             hour_key = dt.strftime('%Y-%m-%d %H:00')
             stats['alerts_by_hour'][hour_key] += 1
-        except:
+        except (KeyError, ValueError, AttributeError):
             pass
     
     return stats, alerts
@@ -192,7 +215,7 @@ def register_dashboard_routes(bp: Blueprint):
             # Verificar ClamAV disponível
             clamav_available = False
             try:
-                from clamav_scanner import get_recent_scans, get_infected_files
+                from clamav_scanner import get_infected_files, get_recent_scans
                 clamav_available = True
                 infected = get_infected_files(limit=1000)
                 recent_scans = get_recent_scans(limit=1000)
@@ -284,11 +307,11 @@ def register_dashboard_routes(bp: Blueprint):
             # Ler última posição do arquivo
             last_position = 0
             try:
-                with open(file_path, 'r', encoding='utf-8') as f:
+                with open(file_path, encoding='utf-8') as f:
                     f.seek(0, 2)  # Ir para o final do arquivo
                     last_position = f.tell()
-            except:
-                pass
+            except OSError:
+                logger.debug('Não foi possível abrir %s', file_path, exc_info=True)
             
             heartbeat_counter = 0
             
@@ -299,7 +322,7 @@ def register_dashboard_routes(bp: Blueprint):
                         time.sleep(5)
                         continue
                     
-                    with open(file_path, 'r', encoding='utf-8') as f:
+                    with open(file_path, encoding='utf-8') as f:
                         # Ir para última posição conhecida
                         f.seek(last_position)
                         
@@ -321,8 +344,8 @@ def register_dashboard_routes(bp: Blueprint):
                             except json.JSONDecodeError:
                                 # Ignorar linhas inválidas
                                 continue
-                            except Exception as e:
-                                # Log erro mas continue
+                            except Exception:
+                                logger.debug('Linha do eve.json ignorada', exc_info=True)
                                 continue
                         
                         # Se não há novas linhas, enviar heartbeat a cada 10 iterações
@@ -366,12 +389,7 @@ def register_dashboard_routes(bp: Blueprint):
                 file_modified = datetime.fromtimestamp(stat.st_mtime).isoformat()
             
             # Verificar se Suricata está rodando
-            suricata_running = False
-            try:
-                result = os.popen('systemctl is-active suricata 2>/dev/null').read().strip()
-                suricata_running = result == 'active'
-            except:
-                pass
+            suricata_running = _suricata_is_active()
             
             return jsonify({
                 'suricata_running': suricata_running,
@@ -480,7 +498,7 @@ def register_dashboard_routes(bp: Blueprint):
                     dt = datetime.fromisoformat(alert['timestamp'].replace('Z', '+00:00'))
                     hour_key = dt.strftime('%Y-%m-%d %H:00')
                     alerts_by_hour[hour_key] += 1
-                except:
+                except (KeyError, ValueError, AttributeError):
                     pass
             
             # Últimas 24 horas

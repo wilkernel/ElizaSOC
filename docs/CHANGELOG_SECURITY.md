@@ -1,5 +1,30 @@
 #  Changelog de Segurança
 
+## Revisão de dezembro de 2026
+
+### Validação dos alvos de bloqueio automático
+**Problema**: `block_ip` e `isolate_endpoint` repassavam ao `iptables` o IP que vinha do alerta, sem validação.
+Um alerta com origem `0.0.0.0/0` bloquearia todo o tráfego do host, e um valor iniciado por `-` seria lido como opção.
+
+**Solução**: `parse_blockable_ip()` só aceita um IP único e recusa redes, loopback, endereço não especificado,
+multicast e link-local. O `iptables` é chamado pelo caminho absoluto, sem shell. Identificadores que não são IP
+(hostnames) ficam apenas registrados, sem regra de firewall.
+
+**Arquivos**: `src/infrastructure/services/response_automation.py`, testes em `tests/infrastructure/test_response_automation_safety.py`
+
+### Injeção de código na varredura automática
+**Problema**: `auto_scan_files.sh` montava código Python com o nome do arquivo interpolado. Um arquivo com aspas
+no nome executaria código arbitrário.
+
+**Solução**: o caminho é passado como argumento para `python -m src.presentation.cli.scan_file`, e o `clamscan`
+recebe `--` antes do caminho para que nomes como `-arquivo` não virem opções.
+
+### Remoção de chamadas via shell
+`os.popen('systemctl ...')` no dashboard foi trocado por `subprocess.run` com lista de argumentos e timeout.
+`except:` genéricos passaram a capturar exceções específicas ou a registrar o erro em log.
+
+---
+
 ## Correções Aplicadas
 
 ###  1. Ofuscação de IPs Privados

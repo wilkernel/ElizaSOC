@@ -3,7 +3,8 @@
 # Autor: Wilker Junio Coelho Pimenta
 
 SURICATA_FILES_DIR="/var/log/suricata/files"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+mkdir -p "$ROOT_DIR/logs"
 QUARANTINE_DIR="/var/quarantine"
 
 # Criar diretórios se não existirem
@@ -32,19 +33,14 @@ scan_file() {
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] Escaneando: $(basename "$file")"
     
     # Escanear com ClamAV via Python
-    result=$(python3 -c "
-import sys
-sys.path.insert(0, '$SCRIPT_DIR')
-from clamav_scanner import scan_file
-import json
-print(json.dumps(scan_file('$file')))
-" 2>/dev/null)
+    # O caminho vai como argumento (nunca interpolado no código Python)
+    result=$(cd "$ROOT_DIR" && python3 -m src.presentation.cli.scan_file "$file" 2>/dev/null)
     
     # Verificar se foi detectado como vírus
     if echo "$result" | grep -q '"infected": true'; then
         virus_name=$(echo "$result" | grep -o '"virus_name": "[^"]*' | cut -d'"' -f4)
         echo " VÍRUS DETECTADO: $(basename "$file") - $virus_name"
-        echo "$(date '+%Y-%m-%d %H:%M:%S') | VÍRUS | $file | $virus_name" >> "$SCRIPT_DIR/logs/virus_detections.log"
+        echo "$(date '+%Y-%m-%d %H:%M:%S') | VÍRUS | $file | $virus_name" >> "$ROOT_DIR/logs/virus_detections.log"
     else
         echo " Limpo: $(basename "$file")"
     fi
@@ -54,7 +50,7 @@ print(json.dumps(scan_file('$file')))
 echo " Monitoramento ativo. Pressione Ctrl+C para parar."
 echo ""
 
-inotifywait -m -e create --format '%w%f' "$SURICATA_FILES_DIR" 2>/dev/null | while read file; do
+inotifywait -m -e create --format '%w%f' "$SURICATA_FILES_DIR" 2>/dev/null | while IFS= read -r file; do
     # Aguardar um pouco para garantir que o arquivo foi completamente escrito
     sleep 2
     
