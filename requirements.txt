@@ -1,35 +1,18 @@
-# Web Framework
-Flask==3.0.0
-flask-cors==4.0.0
-Werkzeug==3.0.1
+# Dependências de execução
+# Testes e ferramentas ficam em requirements-dev.txt
 
-# Testing
-pytest==7.4.3
-pytest-cov==4.1.0
-pytest-mock==3.12.0
-pytest-asyncio==0.21.1
+# Web
+Flask>=3.1.3,<4
+Werkzeug>=3.1.9,<4
+flask-cors>=6.0.1,<7
 
-# Data Processing
-pydantic==2.5.0
-python-dateutil==2.8.2
+# Análise comportamental (Isolation Forest)
+scikit-learn>=1.5.0,<2
+numpy>=1.24,<3
 
-# Message Queue (Future)
-pika==1.3.2  # RabbitMQ
-# kafka-python==2.0.2  # Kafka (commented for now)
+# HTTP e configuração
+requests>=2.32.4,<3
+python-dotenv>=1.2.2,<2
 
-# Machine Learning (for behavioral analysis)
-scikit-learn==1.3.2
-numpy==1.24.3
-
-# HTTP Client
-requests==2.31.0
-aiohttp==3.9.1
-
-# Logging
-structlog==23.2.0
-
-# Configuration
-python-dotenv==1.0.0
-
-# Type hints
-typing-extensions==4.8.0
+# Logs estruturados (opcional: cai para logging padrão se ausente)
+structlog>=24.1.0
