@@ -2,13 +2,12 @@
 Use Case: Correlate Events
 Casos de uso para correlação de eventos de segurança
 """
-from typing import List
 
-from src.domain.services.event_correlator import EventCorrelator
-from src.domain.repositories.event_repository import EventRepository
-from src.domain.repositories.alert_repository import AlertRepository
-from src.domain.entities.event import SecurityEvent
 from src.domain.entities.alert import Alert
+from src.domain.entities.event import SecurityEvent
+from src.domain.repositories.alert_repository import AlertRepository
+from src.domain.repositories.event_repository import EventRepository
+from src.domain.services.event_correlator import EventCorrelator
 
 
 class CorrelateEventsUseCase:
@@ -35,7 +34,7 @@ class CorrelateEventsUseCase:
         self.event_repository = event_repository
         self.alert_repository = alert_repository
     
-    def execute(self, events: List[SecurityEvent]) -> List[Alert]:
+    def execute(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Executa correlação de eventos
         
@@ -64,7 +63,7 @@ class CorrelateEventsUseCase:
         
         return saved_alerts
     
-    def execute_for_event(self, event: SecurityEvent, time_window_seconds: int = 300) -> List[Alert]:
+    def execute_for_event(self, event: SecurityEvent, time_window_seconds: int = 300) -> list[Alert]:
         """
         Correlaciona um evento específico com eventos relacionados
         

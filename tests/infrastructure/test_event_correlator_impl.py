@@ -1,11 +1,13 @@
 """
 Testes de implementação do EventCorrelator
 """
-import pytest
 from datetime import datetime, timedelta
-from src.domain.entities.event import SecurityEvent, EventType
-from src.infrastructure.services.event_correlator import SimpleEventCorrelator
+
+import pytest
+
+from src.domain.entities.event import EventType, SecurityEvent
 from src.infrastructure.repositories.in_memory_event_repository import InMemoryEventRepository
+from src.infrastructure.services.event_correlator import SimpleEventCorrelator
 
 
 class TestSimpleEventCorrelator:

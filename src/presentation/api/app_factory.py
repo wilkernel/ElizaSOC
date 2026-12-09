@@ -2,28 +2,24 @@
 Factory para criação da aplicação Flask
 Seguindo Clean Architecture - Dependency Injection
 """
-import os
 from flask import Flask, render_template
 from flask_cors import CORS
 
+from src.application.use_cases.analyze_threat_use_case import AnalyzeThreatUseCase
+from src.application.use_cases.correlate_events_use_case import CorrelateEventsUseCase
+from src.application.use_cases.scan_file_use_case import ScanFileUseCase
 from src.common.config import config
 from src.common.logging import get_logger
-
-from src.infrastructure.scanners.clamav_scanner import ClamAVScanner
 from src.infrastructure.repositories.in_memory_alert_repository import InMemoryAlertRepository
-from src.infrastructure.repositories.in_memory_file_scan_repository import InMemoryFileScanRepository
 from src.infrastructure.repositories.in_memory_event_repository import InMemoryEventRepository
+from src.infrastructure.repositories.in_memory_file_scan_repository import InMemoryFileScanRepository
 from src.infrastructure.repositories.in_memory_ioc_repository import InMemoryIOCRepository
+from src.infrastructure.scanners.clamav_scanner import ClamAVScanner
 from src.infrastructure.services.event_correlator import SimpleEventCorrelator
 from src.infrastructure.services.threat_intelligence_service import SimpleThreatIntelligenceService
-
-from src.application.use_cases.scan_file_use_case import ScanFileUseCase
-from src.application.use_cases.correlate_events_use_case import CorrelateEventsUseCase
-from src.application.use_cases.analyze_threat_use_case import AnalyzeThreatUseCase
-
 from src.presentation.api.controllers.alerts_controller import alerts_bp, register_alerts_routes
-from src.presentation.api.controllers.files_controller import files_bp, register_files_routes
 from src.presentation.api.controllers.dashboard_controller import dashboard_bp, register_dashboard_routes
+from src.presentation.api.controllers.files_controller import files_bp, register_files_routes
 
 logger = get_logger(__name__)
 

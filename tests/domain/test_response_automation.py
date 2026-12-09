@@ -1,8 +1,10 @@
 """
 Testes para ResponseAutomation (TDD)
 """
-import pytest
 from datetime import datetime
+
+import pytest
+
 from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
 from src.domain.entities.file_scan import FileScanResult, ScanStatus
 from src.infrastructure.services.response_automation import SimpleResponseAutomation

@@ -4,7 +4,7 @@ Entidade IOC - Representa um Indicador de Comprometimento (IOC)
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional, Dict, Any
+from typing import Any
 
 
 class IOCType(Enum):
@@ -53,10 +53,10 @@ class IOC:
     confidence: int  # 0-100
     first_seen: datetime
     last_seen: datetime
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    metadata: dict[str, Any] = field(default_factory=dict)
     active: bool = True
     
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converte IOC para dicionário"""
         return {
             "id": self.id,

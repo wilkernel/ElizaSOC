@@ -1,13 +1,12 @@
 """
 Testes para implementação ClamAV Scanner (TDD)
 """
-import pytest
-import tempfile
 import os
-from pathlib import Path
-from unittest.mock import Mock, patch, MagicMock
-from datetime import datetime
 import uuid
+from datetime import datetime
+from unittest.mock import Mock
+
+import pytest
 
 from src.domain.entities.file_scan import FileScanResult, ScanStatus
 from src.domain.services.file_scanner import FileScanner

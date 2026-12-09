@@ -2,13 +2,12 @@
 Implementação EventCorrelator - Correlação de eventos de segurança
 """
 import uuid
-from datetime import datetime, timedelta
-from typing import List, Dict, Any
+from datetime import timedelta
 
-from src.domain.services.event_correlator import EventCorrelator
-from src.domain.entities.event import SecurityEvent, EventType
 from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
+from src.domain.entities.event import EventType, SecurityEvent
 from src.domain.repositories.event_repository import EventRepository
+from src.domain.services.event_correlator import EventCorrelator
 
 
 class SimpleEventCorrelator(EventCorrelator):
@@ -26,7 +25,7 @@ class SimpleEventCorrelator(EventCorrelator):
         """
         self.event_repository = event_repository
     
-    def correlate_events(self, events: List[SecurityEvent]) -> List[Alert]:
+    def correlate_events(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Correlaciona eventos relacionados e gera alertas
         
@@ -53,7 +52,7 @@ class SimpleEventCorrelator(EventCorrelator):
         
         return alerts
     
-    def _group_events(self, events: List[SecurityEvent]) -> List[List[SecurityEvent]]:
+    def _group_events(self, events: list[SecurityEvent]) -> list[list[SecurityEvent]]:
         """
         Agrupa eventos relacionados por IP, tempo, domínio e hash
         
@@ -157,7 +156,7 @@ class SimpleEventCorrelator(EventCorrelator):
         
         return False
     
-    def _create_correlated_alert(self, events: List[SecurityEvent]) -> Alert:
+    def _create_correlated_alert(self, events: list[SecurityEvent]) -> Alert:
         """
         Cria um alerta a partir de eventos correlacionados
         
@@ -200,7 +199,7 @@ class SimpleEventCorrelator(EventCorrelator):
     
     def _analyze_events(
         self,
-        events: List[SecurityEvent]
+        events: list[SecurityEvent]
     ) -> tuple:
         """
         Analisa eventos para determinar categoria, severidade e assinatura
@@ -248,7 +247,7 @@ class SimpleEventCorrelator(EventCorrelator):
         self,
         event: SecurityEvent,
         time_window_seconds: int = 300
-    ) -> List[SecurityEvent]:
+    ) -> list[SecurityEvent]:
         """
         Encontra eventos relacionados dentro de uma janela de tempo
         

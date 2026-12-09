@@ -2,11 +2,10 @@
 Use Case: Analyze Threat
 Caso de uso para análise de ameaças com Threat Intelligence
 """
-from typing import Optional, Dict, Any
 
-from src.domain.services.threat_intelligence_service import ThreatIntelligenceService
-from src.domain.entities.threat_intelligence import IOC
 from src.domain.entities.alert import Alert
+from src.domain.entities.threat_intelligence import IOC
+from src.domain.services.threat_intelligence_service import ThreatIntelligenceService
 
 
 class AnalyzeThreatUseCase:
@@ -47,7 +46,7 @@ class AnalyzeThreatUseCase:
         
         return alert
     
-    def check_ip(self, ip: str) -> Optional[IOC]:
+    def check_ip(self, ip: str) -> IOC | None:
         """
         Verifica IP contra Threat Intelligence
         
@@ -59,7 +58,7 @@ class AnalyzeThreatUseCase:
         """
         return self.threat_intelligence_service.check_ip(ip)
     
-    def check_domain(self, domain: str) -> Optional[IOC]:
+    def check_domain(self, domain: str) -> IOC | None:
         """
         Verifica domínio contra Threat Intelligence
         
@@ -71,7 +70,7 @@ class AnalyzeThreatUseCase:
         """
         return self.threat_intelligence_service.check_domain(domain)
     
-    def check_hash(self, file_hash: str) -> Optional[IOC]:
+    def check_hash(self, file_hash: str) -> IOC | None:
         """
         Verifica hash contra Threat Intelligence
         

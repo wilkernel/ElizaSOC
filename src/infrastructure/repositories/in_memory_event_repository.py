@@ -2,11 +2,10 @@
 Implementação In-Memory do EventRepository
 Para uso em testes e desenvolvimento
 """
-from typing import List, Optional
 from datetime import datetime
 
+from src.domain.entities.event import EventType, SecurityEvent
 from src.domain.repositories.event_repository import EventRepository
-from src.domain.entities.event import SecurityEvent, EventType
 
 
 class InMemoryEventRepository(EventRepository):
@@ -21,7 +20,7 @@ class InMemoryEventRepository(EventRepository):
         self._events[event.id] = event
         return event
     
-    def find_by_id(self, event_id: str) -> Optional[SecurityEvent]:
+    def find_by_id(self, event_id: str) -> SecurityEvent | None:
         """Busca evento por ID"""
         return self._events.get(event_id)
     
@@ -29,11 +28,11 @@ class InMemoryEventRepository(EventRepository):
         self,
         limit: int = 100,
         offset: int = 0,
-        event_type: Optional[EventType] = None,
-        source: Optional[str] = None,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
-    ) -> List[SecurityEvent]:
+        event_type: EventType | None = None,
+        source: str | None = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
+    ) -> list[SecurityEvent]:
         """Busca eventos com filtros"""
         results = list(self._events.values())
         
@@ -56,7 +55,7 @@ class InMemoryEventRepository(EventRepository):
         # Aplicar paginação
         return results[offset:offset + limit]
     
-    def find_related_events(self, event_id: str) -> List[SecurityEvent]:
+    def find_related_events(self, event_id: str) -> list[SecurityEvent]:
         """Busca eventos relacionados"""
         event = self.find_by_id(event_id)
         if not event:

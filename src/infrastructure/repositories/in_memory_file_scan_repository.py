@@ -2,11 +2,10 @@
 Implementação In-Memory do FileScanRepository
 Para uso em testes e desenvolvimento
 """
-from typing import List, Optional
 from datetime import datetime
 
-from src.domain.repositories.file_scan_repository import FileScanRepository
 from src.domain.entities.file_scan import FileScanResult, ScanStatus
+from src.domain.repositories.file_scan_repository import FileScanRepository
 
 
 class InMemoryFileScanRepository(FileScanRepository):
@@ -21,11 +20,11 @@ class InMemoryFileScanRepository(FileScanRepository):
         self._scans[scan_result.id] = scan_result
         return scan_result
     
-    def find_by_id(self, scan_id: str) -> Optional[FileScanResult]:
+    def find_by_id(self, scan_id: str) -> FileScanResult | None:
         """Busca escaneamento por ID"""
         return self._scans.get(scan_id)
     
-    def find_by_hash(self, file_hash: str) -> List[FileScanResult]:
+    def find_by_hash(self, file_hash: str) -> list[FileScanResult]:
         """Busca escaneamentos por hash do arquivo"""
         return [
             scan for scan in self._scans.values()
@@ -36,10 +35,10 @@ class InMemoryFileScanRepository(FileScanRepository):
         self,
         limit: int = 100,
         offset: int = 0,
-        status: Optional[ScanStatus] = None,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
-    ) -> List[FileScanResult]:
+        status: ScanStatus | None = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
+    ) -> list[FileScanResult]:
         """Busca escaneamentos com filtros"""
         results = list(self._scans.values())
         
@@ -59,7 +58,7 @@ class InMemoryFileScanRepository(FileScanRepository):
         # Aplicar paginação
         return results[offset:offset + limit]
     
-    def find_infected(self, limit: int = 100) -> List[FileScanResult]:
+    def find_infected(self, limit: int = 100) -> list[FileScanResult]:
         """Busca apenas arquivos infectados"""
         infected = [
             scan for scan in self._scans.values()

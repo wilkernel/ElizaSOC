@@ -1,8 +1,8 @@
 """
 Testes unitários para entidade FileScanResult
 """
-import pytest
 from datetime import datetime
+
 from src.domain.entities.file_scan import FileScanResult, ScanStatus
 
 

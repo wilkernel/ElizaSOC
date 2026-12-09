@@ -3,19 +3,19 @@ Implementação BehavioralAnalyzer - Análise comportamental e detecção de ano
 Usa machine learning para detectar padrões anômalos e zero-day
 """
 import uuid
-from datetime import datetime, timedelta
-from typing import List, Dict, Any, Optional
 from collections import Counter
+from datetime import datetime, timedelta
+from typing import Any
 
-from src.domain.services.behavioral_analyzer import BehavioralAnalyzer
-from src.domain.entities.event import SecurityEvent, EventType
 from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
+from src.domain.entities.event import SecurityEvent
 from src.domain.repositories.event_repository import EventRepository
+from src.domain.services.behavioral_analyzer import BehavioralAnalyzer
 
 try:
+    import numpy as np
     from sklearn.ensemble import IsolationForest
     from sklearn.preprocessing import StandardScaler
-    import numpy as np
     ML_AVAILABLE = True
 except ImportError:
     ML_AVAILABLE = False
@@ -45,7 +45,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
             self.scaler = None
         self.is_trained = False
     
-    def analyze_events(self, events: List[SecurityEvent]) -> List[Alert]:
+    def analyze_events(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Analisa eventos para detectar comportamentos anômalos
         
@@ -113,7 +113,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
         
         return False
     
-    def train_model(self, training_data: List[Dict[str, Any]]) -> None:
+    def train_model(self, training_data: list[dict[str, Any]]) -> None:
         """
         Treina modelo de machine learning
         
@@ -162,7 +162,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
             print(f"Erro ao treinar modelo: {e}")
             self.is_trained = False
     
-    def _detect_frequency_anomalies(self, events: List[SecurityEvent]) -> List[Alert]:
+    def _detect_frequency_anomalies(self, events: list[SecurityEvent]) -> list[Alert]:
         """Detecta anomalias de frequência (DDoS, port scans, etc)"""
         alerts = []
         
@@ -221,7 +221,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
         
         return alerts
     
-    def _detect_pattern_anomalies(self, events: List[SecurityEvent]) -> List[Alert]:
+    def _detect_pattern_anomalies(self, events: list[SecurityEvent]) -> list[Alert]:
         """Detecta anomalias de padrão (domínios suspeitos, portas incomuns)"""
         alerts = []
         
@@ -271,7 +271,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
         
         return alerts
     
-    def _detect_ml_anomalies(self, events: List[SecurityEvent]) -> List[Alert]:
+    def _detect_ml_anomalies(self, events: list[SecurityEvent]) -> list[Alert]:
         """Detecta anomalias usando modelo ML"""
         alerts = []
         
@@ -299,7 +299,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
             predictions = self.model.predict(X_scaled)
             
             # Criar alertas para anomalias detectadas
-            for (event, _), prediction in zip(features_list, predictions):
+            for (event, _), prediction in zip(features_list, predictions, strict=True):
                 if prediction == -1:  # -1 = anomalia, 1 = normal
                     alert = Alert(
                         id=str(uuid.uuid4()),
@@ -323,7 +323,7 @@ class SimpleBehavioralAnalyzer(BehavioralAnalyzer):
         
         return alerts
     
-    def _extract_features(self, event: SecurityEvent) -> Optional[List[float]]:
+    def _extract_features(self, event: SecurityEvent) -> list[float] | None:
         """Extrai features numéricas de um evento"""
         features = []
         

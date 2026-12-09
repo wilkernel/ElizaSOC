@@ -1,13 +1,14 @@
 """
 Testes para EventCorrelator (TDD)
 """
-import pytest
 from datetime import datetime, timedelta
-from unittest.mock import Mock
-from src.domain.entities.event import SecurityEvent, EventType
-from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
-from src.infrastructure.services.event_correlator import SimpleEventCorrelator
+
+import pytest
+
+from src.domain.entities.alert import AlertCategory
+from src.domain.entities.event import EventType, SecurityEvent
 from src.infrastructure.repositories.in_memory_event_repository import InMemoryEventRepository
+from src.infrastructure.services.event_correlator import SimpleEventCorrelator
 
 
 class TestEventCorrelator:

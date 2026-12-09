@@ -1,14 +1,15 @@
 """
 Testes de Integração - Fluxo completo de correlação de eventos
 """
-import pytest
 from datetime import datetime, timedelta
 
-from src.domain.entities.event import SecurityEvent, EventType
-from src.infrastructure.services.event_correlator import SimpleEventCorrelator
-from src.infrastructure.repositories.in_memory_event_repository import InMemoryEventRepository
-from src.infrastructure.repositories.in_memory_alert_repository import InMemoryAlertRepository
+import pytest
+
 from src.application.use_cases.correlate_events_use_case import CorrelateEventsUseCase
+from src.domain.entities.event import EventType, SecurityEvent
+from src.infrastructure.repositories.in_memory_alert_repository import InMemoryAlertRepository
+from src.infrastructure.repositories.in_memory_event_repository import InMemoryEventRepository
+from src.infrastructure.services.event_correlator import SimpleEventCorrelator
 
 
 class TestEventCorrelationIntegration:

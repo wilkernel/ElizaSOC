@@ -4,10 +4,10 @@ Script para gerar alertas de teste no formato do Suricata eve.json
 Útil para testar o sistema quando não há tráfego real de rede
 """
 import json
-import time
-import random
-from datetime import datetime, timedelta
 import os
+import random
+import time
+from datetime import datetime
 
 # Caminho do arquivo eve.json do Suricata
 EVE_JSON_PATH = "/var/log/suricata/eve.json"
@@ -172,7 +172,7 @@ def append_to_eve_json(data, file_path=EVE_JSON_PATH):
         return True
     except PermissionError:
         print(f"✗ Erro: Sem permissão para escrever em {file_path}")
-        print(f"  Execute com sudo ou ajuste as permissões do arquivo")
+        print("  Execute com sudo ou ajuste as permissões do arquivo")
         return False
     except Exception as e:
         print(f"✗ Erro ao adicionar evento: {e}")
@@ -195,7 +195,7 @@ def main():
     
     args = parser.parse_args()
     
-    print(f"Gerando eventos de teste...")
+    print("Gerando eventos de teste...")
     print(f"Arquivo: {args.file}")
     print(f"Tipo: {args.type}")
     print(f"Quantidade: {'Contínuo' if args.continuous else args.num}")

@@ -2,7 +2,7 @@
 Interface ResponseAutomation - Contrato para serviço de resposta automatizada
 """
 from abc import ABC, abstractmethod
-from typing import Dict, Any
+from typing import Any
 
 from ..entities.alert import Alert
 from ..entities.file_scan import FileScanResult
@@ -12,7 +12,7 @@ class ResponseAutomation(ABC):
     """Interface para serviço de resposta automatizada a incidentes"""
     
     @abstractmethod
-    def handle_alert(self, alert: Alert) -> Dict[str, Any]:
+    def handle_alert(self, alert: Alert) -> dict[str, Any]:
         """
         Processa resposta automatizada para um alerta
         

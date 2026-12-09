@@ -2,7 +2,6 @@
 Interface FileScanRepository - Contrato para repositório de escaneamentos
 """
 from abc import ABC, abstractmethod
-from typing import List, Optional
 from datetime import datetime
 
 from ..entities.file_scan import FileScanResult, ScanStatus
@@ -17,12 +16,12 @@ class FileScanRepository(ABC):
         pass
     
     @abstractmethod
-    def find_by_id(self, scan_id: str) -> Optional[FileScanResult]:
+    def find_by_id(self, scan_id: str) -> FileScanResult | None:
         """Busca escaneamento por ID"""
         pass
     
     @abstractmethod
-    def find_by_hash(self, file_hash: str) -> List[FileScanResult]:
+    def find_by_hash(self, file_hash: str) -> list[FileScanResult]:
         """Busca escaneamentos por hash do arquivo"""
         pass
     
@@ -31,15 +30,15 @@ class FileScanRepository(ABC):
         self,
         limit: int = 100,
         offset: int = 0,
-        status: Optional[ScanStatus] = None,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
-    ) -> List[FileScanResult]:
+        status: ScanStatus | None = None,
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
+    ) -> list[FileScanResult]:
         """Busca escaneamentos com filtros"""
         pass
     
     @abstractmethod
-    def find_infected(self, limit: int = 100) -> List[FileScanResult]:
+    def find_infected(self, limit: int = 100) -> list[FileScanResult]:
         """Busca apenas arquivos infectados"""
         pass
 

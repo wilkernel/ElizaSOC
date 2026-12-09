@@ -2,11 +2,10 @@
 Use Case: Scan File
 Implementa o caso de uso de escaneamento de arquivo seguindo Clean Architecture
 """
-from typing import Optional
 
-from src.domain.services.file_scanner import FileScanner
-from src.domain.repositories.file_scan_repository import FileScanRepository
 from src.domain.entities.file_scan import FileScanResult
+from src.domain.repositories.file_scan_repository import FileScanRepository
+from src.domain.services.file_scanner import FileScanner
 
 
 class ScanFileUseCase:

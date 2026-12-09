@@ -11,7 +11,6 @@ Regras:
 import ast
 import os
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
 
 
 class DependencyValidator:
@@ -37,7 +36,7 @@ class DependencyValidator:
     
     def __init__(self, src_dir: Path):
         self.src_dir = src_dir
-        self.violations: List[Tuple[str, str, str]] = []
+        self.violations: list[tuple[str, str, str]] = []
     
     def get_layer(self, filepath: Path) -> str:
         """Determina a camada de um arquivo"""
@@ -52,12 +51,12 @@ class DependencyValidator:
                 return layer
         return None
     
-    def extract_imports(self, filepath: Path) -> Set[str]:
+    def extract_imports(self, filepath: Path) -> set[str]:
         """Extrai imports de um arquivo Python"""
         imports = set()
         
         try:
-            with open(filepath, 'r', encoding='utf-8') as f:
+            with open(filepath, encoding='utf-8') as f:
                 tree = ast.parse(f.read(), filename=str(filepath))
             
             for node in ast.walk(tree):

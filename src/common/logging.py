@@ -1,14 +1,13 @@
 """
 Configuração de logging estruturado
 """
+import json
 import logging
 import sys
-from typing import Optional
-import json
 from datetime import datetime
 
 try:
-    import structlog
+    import structlog  # noqa: F401
     STRUCTLOG_AVAILABLE = True
 except ImportError:
     STRUCTLOG_AVAILABLE = False

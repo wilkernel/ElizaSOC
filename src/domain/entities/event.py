@@ -4,7 +4,7 @@ Entidade SecurityEvent - Representa um evento de segurança
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional, Dict, Any, List
+from typing import Any
 
 
 class EventType(Enum):
@@ -41,12 +41,12 @@ class SecurityEvent:
     event_type: EventType
     timestamp: datetime
     source: str
-    data: Dict[str, Any]
-    metadata: Dict[str, Any] = field(default_factory=dict)
-    related_events: List[str] = field(default_factory=list)
+    data: dict[str, Any]
+    metadata: dict[str, Any] = field(default_factory=dict)
+    related_events: list[str] = field(default_factory=list)
     processed: bool = False
     
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converte evento para dicionário"""
         return {
             "id": self.id,

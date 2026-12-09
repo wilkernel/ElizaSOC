@@ -2,13 +2,12 @@
 Use Case: Behavioral Analysis
 Caso de uso para análise comportamental de eventos
 """
-from typing import List
 
-from src.domain.services.behavioral_analyzer import BehavioralAnalyzer
-from src.domain.repositories.event_repository import EventRepository
-from src.domain.repositories.alert_repository import AlertRepository
-from src.domain.entities.event import SecurityEvent
 from src.domain.entities.alert import Alert
+from src.domain.entities.event import SecurityEvent
+from src.domain.repositories.alert_repository import AlertRepository
+from src.domain.repositories.event_repository import EventRepository
+from src.domain.services.behavioral_analyzer import BehavioralAnalyzer
 
 
 class BehavioralAnalysisUseCase:
@@ -35,7 +34,7 @@ class BehavioralAnalysisUseCase:
         self.event_repository = event_repository
         self.alert_repository = alert_repository
     
-    def execute(self, events: List[SecurityEvent]) -> List[Alert]:
+    def execute(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Executa análise comportamental de eventos
         

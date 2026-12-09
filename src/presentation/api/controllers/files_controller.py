@@ -4,10 +4,8 @@ Refatorado seguindo Clean Architecture
 """
 from flask import Blueprint, jsonify, request
 
-from src.domain.repositories.file_scan_repository import FileScanRepository
 from src.application.use_cases.scan_file_use_case import ScanFileUseCase
-from src.domain.entities.file_scan import ScanStatus
-
+from src.domain.repositories.file_scan_repository import FileScanRepository
 
 files_bp = Blueprint('files', __name__)
 

@@ -1,10 +1,11 @@
 """
 Testes para BehavioralAnalyzer (TDD)
 """
-import pytest
 from datetime import datetime, timedelta
-from src.domain.entities.event import SecurityEvent, EventType
-from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
+
+import pytest
+
+from src.domain.entities.event import EventType, SecurityEvent
 from src.infrastructure.services.behavioral_analyzer import SimpleBehavioralAnalyzer
 
 
