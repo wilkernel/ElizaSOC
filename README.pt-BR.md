@@ -1,10 +1,9 @@
 # ElizaSOC — Plataforma Inteligente de Operações de Segurança
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)]()
-[![Architecture](https://img.shields.io/badge/architecture-clean-green.svg)]()
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow.svg)]()
-[![Tests](https://img.shields.io/badge/tested%20with-pytest-orange.svg)]()
+[![CI](https://github.com/wilkernel/ElizaSOC/actions/workflows/ci.yml/badge.svg)](https://github.com/wilkernel/ElizaSOC/actions/workflows/ci.yml)
 
 > 🇺🇸 **English version**: [README.md](README.md)
 
@@ -358,7 +357,7 @@ ElizaSOC/
 │   ├── infrastructure/           # Testes de infraestrutura
 │   └── integration/              # Testes de integração
 ├── docs/                         # Documentação completa
-├── scripts/                      # Scripts auxiliares
+├── scripts/                      # setup/ (host), ops/ (operação), dev/ (testes locais)
 ├── templates/                    # Templates HTML
 ├── static/                       # Arquivos estáticos (CSS, JS)
 ├── public/img/                   # Capturas de tela do projeto
@@ -527,6 +526,8 @@ Interface web do dashboard — abra `http://localhost:5000` no navegador.
 ## Testes
 
 ```bash
+pip install -r requirements-dev.txt
+
 # Executar todos os testes
 pytest
 
@@ -539,6 +540,17 @@ pytest tests/integration/
 ```
 
 A suíte de testes é organizada por camada arquitetural, reforçando a aderência do projeto à Clean Architecture.
+
+### Integração contínua
+
+Cada push e pull request roda [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+
+- **Lint e segurança**: Ruff (incluindo as regras de segurança `S`), Bandit em `src/` e ShellCheck em todos os scripts
+- **Testes**: pytest com cobertura em Python 3.10 e 3.11
+- **Auditoria de dependências**: `pip-audit` reprova o build quando uma dependência de execução tem vulnerabilidade conhecida
+
+As ações de resposta automática (bloqueio de IP, isolamento de endpoint) validam o alvo antes de mexer no firewall.
+Veja [`docs/CHANGELOG_SECURITY.md`](docs/CHANGELOG_SECURITY.md).
 
 ---
 
