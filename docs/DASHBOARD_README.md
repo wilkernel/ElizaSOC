@@ -20,7 +20,7 @@ bash iniciar_dashboard.sh
 
 **Opção 1 - Script completo (Recomendado):**
 ```bash
-bash start_complete.sh
+bash scripts/ops/start_complete.sh
 ```
 Este script inicia automaticamente todos os serviços necessários (Suricata, ClamAV) e o dashboard.
 
