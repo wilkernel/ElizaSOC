@@ -3,8 +3,6 @@ ThreatIntelligencePort - Interface para serviços de Threat Intelligence
 Seguindo padrão Ports & Adapters (Hexagonal Architecture)
 """
 from abc import ABC, abstractmethod
-from typing import Optional, List, Dict
-from datetime import datetime
 
 from ..entities.threat_intelligence import IOC, IOCType
 
@@ -16,7 +14,7 @@ class ThreatIntelligencePort(ABC):
     """
     
     @abstractmethod
-    def check_ioc(self, ioc_value: str, ioc_type: IOCType) -> Optional[IOC]:
+    def check_ioc(self, ioc_value: str, ioc_type: IOCType) -> IOC | None:
         """
         Verifica reputação de um IOC (Indicator of Compromise)
         
@@ -30,7 +28,7 @@ class ThreatIntelligencePort(ABC):
         pass
     
     @abstractmethod
-    def check_multiple_iocs(self, iocs: List[IOC]) -> List[Optional[IOC]]:
+    def check_multiple_iocs(self, iocs: list[IOC]) -> list[IOC | None]:
         """
         Verifica reputação de múltiplos IOCs
         
@@ -56,7 +54,7 @@ class ThreatIntelligencePort(ABC):
         pass
     
     @abstractmethod
-    def search_ioc(self, ioc_value: str, ioc_type: Optional[IOCType] = None) -> Optional[IOC]:
+    def search_ioc(self, ioc_value: str, ioc_type: IOCType | None = None) -> IOC | None:
         """
         Busca um IOC na base de conhecimento
         
@@ -70,7 +68,7 @@ class ThreatIntelligencePort(ABC):
         pass
     
     @abstractmethod
-    def get_threat_info(self, threat_name: str) -> Optional[Dict]:
+    def get_threat_info(self, threat_name: str) -> dict | None:
         """
         Obtém informações sobre uma ameaça conhecida
         

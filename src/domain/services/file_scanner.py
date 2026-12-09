@@ -2,7 +2,6 @@
 Interface FileScanner - Contrato para serviço de escaneamento de arquivos
 """
 from abc import ABC, abstractmethod
-from typing import Optional
 
 from ..entities.file_scan import FileScanResult
 

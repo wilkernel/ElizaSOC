@@ -4,7 +4,7 @@
 
 set -e
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GENERATE_SCRIPT="$SCRIPT_DIR/scripts/generate_test_alerts.py"
 EVE_JSON="/var/log/suricata/eve.json"
 

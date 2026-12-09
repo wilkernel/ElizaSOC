@@ -4,7 +4,7 @@
 
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 
 # Cores para output
 GREEN='\033[0;32m'
@@ -74,7 +74,7 @@ echo -e "${BLUE}[4/7]${NC} Configurando Suricata..."
 # Verificar se Suricata está instalado
 if ! command_exists suricata; then
     echo -e "${YELLOW}AVISO: Suricata não está instalado${NC}"
-    echo "Execute: sudo bash configurar_suricata.sh"
+    echo "Execute: sudo bash scripts/setup/configurar_suricata.sh"
 else
     # Verificar permissões do eve.json
     if [ -f "/var/log/suricata/eve.json" ]; then
@@ -153,16 +153,7 @@ echo -e "${YELLOW}Para parar o servidor, pressione Ctrl+C${NC}"
 echo -e "${GREEN}═══════════════════════════════════════════════════════════${NC}"
 echo ""
 
-# Determinar qual aplicação executar
-API_TYPE="${1:-refactored}"
-
-if [ "$API_TYPE" = "legacy" ] || [ "$API_TYPE" = "old" ]; then
-    APP_FILE="app.py"
-    echo -e "${YELLOW}Usando API Legacy (app.py)...${NC}"
-else
-    APP_FILE="app.py"
-    echo -e "${GREEN}Usando API Refatorada (Clean Architecture)...${NC}"
-fi
+APP_FILE="app.py"
 
 # Executar aplicação
 chmod +x "$APP_FILE" 2>/dev/null || true

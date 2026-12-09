@@ -1,33 +1,12 @@
-# Development Dependencies
-# Instalar com: pip install -r requirements-dev.txt
-
-# Include production dependencies
+# Desenvolvimento: pip install -r requirements-dev.txt
 -r requirements.txt
 
-# Linting and Formatting
-black>=23.12.0
-ruff>=0.1.0
-isort>=5.13.0
+# Testes
+pytest>=8.3,<10
+pytest-cov>=5.0
+pytest-mock>=3.14
 
-# Type Checking
-mypy>=1.8.0
-types-requests>=2.31.0
-
-# Testing Tools
-pytest-xdist>=3.5.0  # Parallel test execution
-pytest-timeout>=2.2.0  # Test timeouts
-pytest-html>=4.1.0  # HTML reports
-pytest-json-report>=1.5.0  # JSON reports
-
-# Code Quality
-radon>=6.0.1  # Complexity metrics
-safety>=2.3.0  # Security vulnerability checker
-pip-audit>=2.6.0  # Dependency vulnerability checker
-
-# Documentation
-sphinx>=7.2.0
-sphinx-rtd-theme>=2.0.0
-
-# Development Tools
-ipython>=8.18.0  # Enhanced REPL
-ipdb>=0.13.0  # Debugger
+# Qualidade e segurança (os mesmos usados no CI)
+ruff>=0.6
+bandit[toml]>=1.7
+pip-audit>=2.7

@@ -1,11 +1,13 @@
 """
 Testes para ThreatIntelligenceService (TDD)
 """
-import pytest
 from datetime import datetime
-from src.domain.entities.threat_intelligence import IOC, IOCType, IOCSource
-from src.infrastructure.services.threat_intelligence_service import SimpleThreatIntelligenceService
+
+import pytest
+
+from src.domain.entities.threat_intelligence import IOC, IOCSource, IOCType
 from src.infrastructure.repositories.in_memory_ioc_repository import InMemoryIOCRepository
+from src.infrastructure.services.threat_intelligence_service import SimpleThreatIntelligenceService
 
 
 class TestThreatIntelligenceService:

@@ -2,16 +2,15 @@
 Interface ThreatIntelligenceService - Contrato para serviço de Threat Intelligence
 """
 from abc import ABC, abstractmethod
-from typing import Optional, List
 
-from ..entities.threat_intelligence import IOC, IOCType
+from ..entities.threat_intelligence import IOC
 
 
 class ThreatIntelligenceService(ABC):
     """Interface para serviço de Threat Intelligence"""
     
     @abstractmethod
-    def check_ip(self, ip: str) -> Optional[IOC]:
+    def check_ip(self, ip: str) -> IOC | None:
         """
         Verifica reputação de um IP
         
@@ -24,7 +23,7 @@ class ThreatIntelligenceService(ABC):
         pass
     
     @abstractmethod
-    def check_domain(self, domain: str) -> Optional[IOC]:
+    def check_domain(self, domain: str) -> IOC | None:
         """
         Verifica reputação de um domínio
         
@@ -37,7 +36,7 @@ class ThreatIntelligenceService(ABC):
         pass
     
     @abstractmethod
-    def check_hash(self, file_hash: str) -> Optional[IOC]:
+    def check_hash(self, file_hash: str) -> IOC | None:
         """
         Verifica hash de arquivo
         
@@ -50,7 +49,7 @@ class ThreatIntelligenceService(ABC):
         pass
     
     @abstractmethod
-    def check_url(self, url: str) -> Optional[IOC]:
+    def check_url(self, url: str) -> IOC | None:
         """
         Verifica URL
         

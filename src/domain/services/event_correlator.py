@@ -2,17 +2,16 @@
 Interface EventCorrelator - Contrato para serviço de correlação de eventos
 """
 from abc import ABC, abstractmethod
-from typing import List
 
-from ..entities.event import SecurityEvent
 from ..entities.alert import Alert
+from ..entities.event import SecurityEvent
 
 
 class EventCorrelator(ABC):
     """Interface para serviço de correlação de eventos"""
     
     @abstractmethod
-    def correlate_events(self, events: List[SecurityEvent]) -> List[Alert]:
+    def correlate_events(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Correlaciona eventos relacionados e gera alertas
         
@@ -25,7 +24,7 @@ class EventCorrelator(ABC):
         pass
     
     @abstractmethod
-    def find_related_events(self, event: SecurityEvent, time_window_seconds: int = 300) -> List[SecurityEvent]:
+    def find_related_events(self, event: SecurityEvent, time_window_seconds: int = 300) -> list[SecurityEvent]:
         """
         Encontra eventos relacionados dentro de uma janela de tempo
         

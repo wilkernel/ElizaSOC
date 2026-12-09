@@ -2,10 +2,9 @@
 Implementação In-Memory do IOCRepository
 Para uso em testes e desenvolvimento
 """
-from typing import List, Optional
 
+from src.domain.entities.threat_intelligence import IOC, IOCType
 from src.domain.repositories.ioc_repository import IOCRepository
-from src.domain.entities.threat_intelligence import IOC, IOCType, IOCSource
 
 
 class InMemoryIOCRepository(IOCRepository):
@@ -20,18 +19,18 @@ class InMemoryIOCRepository(IOCRepository):
         self._iocs[ioc.id] = ioc
         return ioc
     
-    def find_by_id(self, ioc_id: str) -> Optional[IOC]:
+    def find_by_id(self, ioc_id: str) -> IOC | None:
         """Busca IOC por ID"""
         return self._iocs.get(ioc_id)
     
-    def find_by_value(self, value: str) -> List[IOC]:
+    def find_by_value(self, value: str) -> list[IOC]:
         """Busca IOCs por valor"""
         return [
             ioc for ioc in self._iocs.values()
             if ioc.value.lower() == value.lower()
         ]
     
-    def find_by_type(self, ioc_type: IOCType, limit: int = 100) -> List[IOC]:
+    def find_by_type(self, ioc_type: IOCType, limit: int = 100) -> list[IOC]:
         """Busca IOCs por tipo"""
         results = [
             ioc for ioc in self._iocs.values()
@@ -39,14 +38,14 @@ class InMemoryIOCRepository(IOCRepository):
         ]
         return results[:limit]
     
-    def find_active(self) -> List[IOC]:
+    def find_active(self) -> list[IOC]:
         """Busca apenas IOCs ativos"""
         return [
             ioc for ioc in self._iocs.values()
             if ioc.active
         ]
     
-    def match_ioc(self, value: str, ioc_type: IOCType) -> Optional[IOC]:
+    def match_ioc(self, value: str, ioc_type: IOCType) -> IOC | None:
         """Verifica se um valor corresponde a algum IOC"""
         for ioc in self._iocs.values():
             if ioc.ioc_type == ioc_type and ioc.matches(value) and ioc.active:

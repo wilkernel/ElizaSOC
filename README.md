@@ -1,10 +1,9 @@
 # ElizaSOC — Intelligent Security Operations Platform
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)]()
-[![Architecture](https://img.shields.io/badge/architecture-clean-green.svg)]()
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
 [![Status](https://img.shields.io/badge/status-in%20development-yellow.svg)]()
-[![Tests](https://img.shields.io/badge/tested%20with-pytest-orange.svg)]()
+[![CI](https://github.com/wilkernel/ElizaSOC/actions/workflows/ci.yml/badge.svg)](https://github.com/wilkernel/ElizaSOC/actions/workflows/ci.yml)
 
 > 🇧🇷 **Versão em Português**: [README.pt-BR.md](README.pt-BR.md)
 
@@ -358,7 +357,7 @@ ElizaSOC/
 │   ├── infrastructure/           # Infrastructure tests
 │   └── integration/              # Integration tests
 ├── docs/                         # Full documentation
-├── scripts/                      # Helper scripts
+├── scripts/                      # setup/ (host), ops/ (operation), dev/ (local testing)
 ├── templates/                    # HTML templates
 ├── static/                       # Static assets (CSS, JS)
 ├── public/img/                   # Project screenshots
@@ -381,7 +380,7 @@ ElizaSOC/
 
 ```bash
 # 1. Clone the repository
-git clone <repository-url> ElizaSOC
+git clone https://github.com/wilkernel/ElizaSOC.git
 cd ElizaSOC
 
 # 2. Install system dependencies
@@ -527,6 +526,8 @@ Web dashboard interface — open `http://localhost:5000` in a browser.
 ## Testing
 
 ```bash
+pip install -r requirements-dev.txt
+
 # Run all tests
 pytest
 
@@ -539,6 +540,17 @@ pytest tests/integration/
 ```
 
 The test suite is organized by architectural layer, reinforcing the project's adherence to Clean Architecture.
+
+### Continuous integration
+
+Every push and pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
+
+- **Lint and security**: Ruff (including the `S` security rules), Bandit on `src/` and ShellCheck on every script
+- **Tests**: pytest with coverage on Python 3.10 and 3.11
+- **Dependency audit**: `pip-audit` fails the build when a runtime dependency has a known vulnerability
+
+Automated response actions (IP blocking, endpoint isolation) validate their targets before touching the firewall.
+See [`docs/CHANGELOG_SECURITY.md`](docs/CHANGELOG_SECURITY.md).
 
 ---
 

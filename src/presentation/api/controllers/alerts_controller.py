@@ -2,13 +2,12 @@
 Controller de Alertas - API REST
 Refatorado seguindo Clean Architecture
 """
-from flask import Blueprint, jsonify, request
-from typing import Optional
 from datetime import datetime
+
+from flask import Blueprint, jsonify, request
 
 from src.domain.entities.alert import AlertCategory, AlertSeverity
 from src.domain.repositories.alert_repository import AlertRepository
-
 
 alerts_bp = Blueprint('alerts', __name__)
 

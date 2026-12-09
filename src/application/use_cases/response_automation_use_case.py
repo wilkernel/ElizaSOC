@@ -2,11 +2,11 @@
 Use Case: Response Automation
 Caso de uso para resposta automatizada a incidentes
 """
-from typing import Dict, Any
+from typing import Any
 
-from src.domain.services.response_automation import ResponseAutomation
 from src.domain.entities.alert import Alert
 from src.domain.entities.file_scan import FileScanResult
+from src.domain.services.response_automation import ResponseAutomation
 
 
 class ResponseAutomationUseCase:
@@ -24,7 +24,7 @@ class ResponseAutomationUseCase:
         """
         self.response_automation = response_automation
     
-    def execute_for_alert(self, alert: Alert) -> Dict[str, Any]:
+    def execute_for_alert(self, alert: Alert) -> dict[str, Any]:
         """
         Executa resposta automatizada para um alerta
         

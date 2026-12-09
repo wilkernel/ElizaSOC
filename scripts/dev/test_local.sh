@@ -2,7 +2,7 @@
 # Script de teste local do ElizaSOC
 set -e
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/../.."
 
 echo "=========================================="
 echo "Teste Local - ElizaSOC v2.0"

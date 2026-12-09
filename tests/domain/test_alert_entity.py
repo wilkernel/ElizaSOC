@@ -1,9 +1,9 @@
 """
 Testes unitários para entidade Alert
 """
-import pytest
 from datetime import datetime
-from src.domain.entities.alert import Alert, AlertSeverity, AlertCategory
+
+from src.domain.entities.alert import Alert, AlertCategory, AlertSeverity
 
 
 class TestAlert:

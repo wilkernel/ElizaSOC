@@ -3,9 +3,6 @@ ScannerPort - Interface para serviços de escaneamento de arquivos
 Seguindo padrão Ports & Adapters (Hexagonal Architecture)
 """
 from abc import ABC, abstractmethod
-from typing import List
-
-from ..entities.file_scan import FileScanResult
 
 
 class ScannerPort(ABC):
@@ -39,7 +36,7 @@ class ScannerPort(ABC):
         pass
     
     @abstractmethod
-    def scan_directory(self, directory: str, recursive: bool = True) -> List[dict]:
+    def scan_directory(self, directory: str, recursive: bool = True) -> list[dict]:
         """
         Escaneia um diretório
         

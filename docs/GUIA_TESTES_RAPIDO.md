@@ -15,7 +15,7 @@ Aguarde a mensagem indicando que o servidor está rodando em `http://localhost:5
 
 ```bash
 # Terminal 2 - Gerar 20 alertas rapidamente
-./test_system.sh generate 20 0.1
+./scripts/dev/test_system.sh generate 20 0.1
 
 # OU usar o script Python diretamente
 python3 scripts/generate_test_alerts.py -n 20 -i 0.1
@@ -32,7 +32,7 @@ python3 scripts/generate_test_alerts.py -n 20 -i 0.1
 
 ```bash
 # Terminal 2 - Gerar alertas continuamente
-./test_system.sh continuous 1
+./scripts/dev/test_system.sh continuous 1
 
 # OU
 python3 scripts/generate_test_alerts.py --continuous -i 1
@@ -60,19 +60,19 @@ No Dashboard:
 
 ```bash
 # Gerar dados de teste
-./test_system.sh generate 50 0.5
+./scripts/dev/test_system.sh generate 50 0.5
 
 # Gerar continuamente
-./test_system.sh continuous 1
+./scripts/dev/test_system.sh continuous 1
 
 # Ver estatísticas
-./test_system.sh stats
+./scripts/dev/test_system.sh stats
 
 # Verificar se dashboard está rodando
-./test_system.sh check
+./scripts/dev/test_system.sh check
 
 # Teste completo automatizado
-./test_system.sh test
+./scripts/dev/test_system.sh test
 ```
 
 ### Script Python Direto
@@ -130,7 +130,7 @@ sudo python3 scripts/generate_test_alerts.py -n 10
 
 1. Verifique se os alertas foram gerados:
    ```bash
-   ./test_system.sh stats
+   ./scripts/dev/test_system.sh stats
    ```
 
 2. Verifique se o arquivo está no local correto:
@@ -147,7 +147,7 @@ sudo python3 scripts/generate_test_alerts.py -n 10
 python3 app.py
 
 # Terminal 2
-./test_system.sh generate 30 0.3
+./scripts/dev/test_system.sh generate 30 0.3
 ```
 
 ### Cenário 2: Teste de Streaming
@@ -156,7 +156,7 @@ python3 app.py
 python3 app.py
 
 # Terminal 2
-./test_system.sh continuous 1
+./scripts/dev/test_system.sh continuous 1
 
 # No navegador: Aba "Logs em Tempo Real" → "Iniciar Monitoramento"
 ```
@@ -164,7 +164,7 @@ python3 app.py
 ### Cenário 3: Teste de Protocolos
 ```bash
 # Terminal 2
-./test_system.sh generate 100 0.1
+./scripts/dev/test_system.sh generate 100 0.1
 
 # No navegador: Aba "Protocolos Monitorados" → Clicar em qualquer card
 ```
@@ -174,7 +174,7 @@ python3 app.py
 Execute este comando para verificar se tudo está OK:
 
 ```bash
-./test_system.sh test
+./scripts/dev/test_system.sh test
 ```
 
 Isso irá:

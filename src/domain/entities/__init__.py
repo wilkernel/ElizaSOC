@@ -1,10 +1,10 @@
 """
 Entidades de Domínio
 """
-from .alert import Alert, AlertSeverity, AlertCategory
+from .alert import Alert, AlertCategory, AlertSeverity
+from .event import EventType, SecurityEvent
 from .file_scan import FileScanResult, ScanStatus
-from .event import SecurityEvent, EventType
-from .threat_intelligence import IOC, IOCType, IOCSource
+from .threat_intelligence import IOC, IOCSource, IOCType
 
 __all__ = [
     "Alert",

@@ -2,7 +2,6 @@
 Configuração do sistema ElizaSOC
 """
 import os
-from typing import Optional
 from pathlib import Path
 
 

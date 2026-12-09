@@ -2,12 +2,10 @@
 Implementação ThreatIntelligenceService - Serviço de Threat Intelligence
 """
 import re
-from typing import Optional
-from datetime import datetime
 
-from src.domain.services.threat_intelligence_service import ThreatIntelligenceService
-from src.domain.entities.threat_intelligence import IOC, IOCType, IOCSource
+from src.domain.entities.threat_intelligence import IOC, IOCType
 from src.domain.repositories.ioc_repository import IOCRepository
+from src.domain.services.threat_intelligence_service import ThreatIntelligenceService
 
 
 class SimpleThreatIntelligenceService(ThreatIntelligenceService):
@@ -25,7 +23,7 @@ class SimpleThreatIntelligenceService(ThreatIntelligenceService):
         """
         self.ioc_repository = ioc_repository
     
-    def check_ip(self, ip: str) -> Optional[IOC]:
+    def check_ip(self, ip: str) -> IOC | None:
         """
         Verifica reputação de um IP
         
@@ -37,7 +35,7 @@ class SimpleThreatIntelligenceService(ThreatIntelligenceService):
         """
         return self.ioc_repository.match_ioc(ip, IOCType.IP)
     
-    def check_domain(self, domain: str) -> Optional[IOC]:
+    def check_domain(self, domain: str) -> IOC | None:
         """
         Verifica reputação de um domínio
         
@@ -51,7 +49,7 @@ class SimpleThreatIntelligenceService(ThreatIntelligenceService):
         normalized = self._normalize_domain(domain)
         return self.ioc_repository.match_ioc(normalized, IOCType.DOMAIN)
     
-    def check_hash(self, file_hash: str) -> Optional[IOC]:
+    def check_hash(self, file_hash: str) -> IOC | None:
         """
         Verifica hash de arquivo
         
@@ -63,7 +61,7 @@ class SimpleThreatIntelligenceService(ThreatIntelligenceService):
         """
         return self.ioc_repository.match_ioc(file_hash.lower(), IOCType.HASH)
     
-    def check_url(self, url: str) -> Optional[IOC]:
+    def check_url(self, url: str) -> IOC | None:
         """
         Verifica URL
         
@@ -124,7 +122,7 @@ class SimpleThreatIntelligenceService(ThreatIntelligenceService):
         
         return domain
     
-    def _extract_domain_from_url(self, url: str) -> Optional[str]:
+    def _extract_domain_from_url(self, url: str) -> str | None:
         """
         Extrai domínio de uma URL
         

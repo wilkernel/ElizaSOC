@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 """
 Aplicação ElizaSOC Refatorada - Clean Architecture
 Entrypoint principal do sistema
 Autor: Wilker Junio Coelho Pimenta
 """
 import os
-from pathlib import Path
-from src.presentation.api.app_factory import create_app
+
 from src.common.config import config
-from src.common.logging import setup_logging, get_logger
+from src.common.logging import get_logger, setup_logging
+from src.presentation.api.app_factory import create_app
 
 # Configurar logging
 log_level = 'DEBUG' if config.is_development else 'INFO'

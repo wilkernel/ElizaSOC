@@ -1,14 +1,12 @@
 """
 Testes de Integração - Fluxo completo de escaneamento de arquivo
 """
-import pytest
-import tempfile
-import os
-from pathlib import Path
 
-from src.infrastructure.scanners.clamav_scanner import ClamAVScanner
-from src.infrastructure.repositories.in_memory_file_scan_repository import InMemoryFileScanRepository
+import pytest
+
 from src.application.use_cases.scan_file_use_case import ScanFileUseCase
+from src.infrastructure.repositories.in_memory_file_scan_repository import InMemoryFileScanRepository
+from src.infrastructure.scanners.clamav_scanner import ClamAVScanner
 
 
 class TestFileScanIntegration:

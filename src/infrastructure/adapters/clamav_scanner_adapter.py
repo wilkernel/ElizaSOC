@@ -2,7 +2,6 @@
 ClamAVScannerAdapter - Adapter que implementa ScannerPort usando ClamAVScanner
 Seguindo padrão Ports & Adapters (Hexagonal Architecture)
 """
-from typing import List
 from datetime import datetime
 
 from src.domain.ports.scanner_port import ScannerPort
@@ -52,7 +51,7 @@ class ClamAVScannerAdapter(ScannerPort):
             'quarantined': result.quarantined,
         }
     
-    def scan_directory(self, directory: str, recursive: bool = True) -> List[dict]:
+    def scan_directory(self, directory: str, recursive: bool = True) -> list[dict]:
         """
         Escaneia um diretório (implementa ScannerPort)
         

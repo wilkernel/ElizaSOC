@@ -315,7 +315,7 @@ ElizaSOC/
 ├── docs/
 │   └── DASHBOARD_ADVANCED.md    # ✅ Esta especificação
 ├── app.py        # ✅ Aplicação Clean Architecture
-└── start_complete.sh        # ✅ Script de inicialização
+└── scripts/ops/start_complete.sh  # Script de inicialização completa
 ```
 
 ## 7. Como Usar
@@ -323,7 +323,7 @@ ElizaSOC/
 ### Iniciar Dashboard
 ```bash
 # Opção 1: Script completo (recomendado)
-bash start_complete.sh
+bash scripts/ops/start_complete.sh
 
 # Opção 2: Aplicação refatorada
 python3 app.py

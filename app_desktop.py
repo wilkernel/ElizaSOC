@@ -7,10 +7,10 @@ Uso (no venv):
 
 Este arquivo é um protótipo. Para empacotar: pyinstaller --onefile app_desktop.py
 """
+import sys
 import threading
 import time
 import webbrowser
-import sys
 
 try:
     # importar o Flask app (Clean Architecture)
@@ -32,7 +32,7 @@ def wait_for_server(url='http://127.0.0.1:5000', timeout=10.0):
     start = time.time()
     while True:
         try:
-            with urllib.request.urlopen(url, timeout=1) as resp:
+            with urllib.request.urlopen(url, timeout=1):  # noqa: S310 (URL fixa e local)
                 return True
         except Exception:
             if time.time() - start > timeout:
@@ -62,7 +62,7 @@ def main():
         return
 
     # Criar janela nativa apontando para o dashboard
-    window = webview.create_window('Monitoramento Suricata - Dashboard', 'http://127.0.0.1:5000', width=1200, height=800)
+    webview.create_window('Monitoramento Suricata - Dashboard', 'http://127.0.0.1:5000', width=1200, height=800)
     webview.start()
 
 

@@ -4,7 +4,7 @@ Entidade Alert - Representa um alerta de segurança
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional, Dict, Any
+from typing import Any
 
 
 class AlertSeverity(Enum):
@@ -54,16 +54,16 @@ class Alert:
     signature: str
     category: AlertCategory
     severity: AlertSeverity
-    src_ip: Optional[str] = None
-    dest_ip: Optional[str] = None
-    src_port: Optional[int] = None
-    dest_port: Optional[int] = None
-    protocol: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    src_ip: str | None = None
+    dest_ip: str | None = None
+    src_port: int | None = None
+    dest_port: int | None = None
+    protocol: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
     correlated: bool = False
     processed: bool = False
     
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converte alerta para dicionário"""
         return {
             "id": self.id,
@@ -81,9 +81,9 @@ class Alert:
             "processed": self.processed,
         }
     
-    def mark_private_ips(self) -> Dict[str, Any]:
+    def mark_private_ips(self) -> dict[str, Any]:
         """Ofusca IPs privados nos metadados"""
-        def mask_ip(ip: Optional[str]) -> Optional[str]:
+        def mask_ip(ip: str | None) -> str | None:
             if not ip:
                 return ip
             parts = ip.split('.')

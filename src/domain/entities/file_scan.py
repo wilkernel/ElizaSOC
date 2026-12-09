@@ -4,7 +4,7 @@ Entidade FileScanResult - Representa resultado de escaneamento de arquivo
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
-from typing import Optional, Dict, Any
+from typing import Any
 
 
 class ScanStatus(Enum):
@@ -43,12 +43,12 @@ class FileScanResult:
     status: ScanStatus
     scan_time: datetime
     scanner: str
-    threat_name: Optional[str] = None
+    threat_name: str | None = None
     quarantined: bool = False
-    quarantine_path: Optional[str] = None
-    metadata: Dict[str, Any] = field(default_factory=dict)
+    quarantine_path: str | None = None
+    metadata: dict[str, Any] = field(default_factory=dict)
     
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         """Converte resultado para dicionário"""
         return {
             "id": self.id,

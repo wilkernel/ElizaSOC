@@ -65,7 +65,7 @@ else
     echo "   Possíveis causas:"
     echo "   - Suricata não conseguiu criar o arquivo (problema de permissão)"
     echo "   - eve-log não está configurado corretamente"
-    echo "   Solução: Execute o script configurar_suricata.sh com sudo"
+    echo "   Solução: Execute o script scripts/setup/configurar_suricata.sh com sudo"
 fi
 echo ""
 
@@ -98,7 +98,7 @@ echo " RECOMENDAÇÕES"
 echo "=========================================="
 if [ ! -f "$EVE_JSON" ]; then
     echo "1. Execute o script de configuração:"
-    echo "   sudo bash configurar_suricata.sh"
+    echo "   sudo bash scripts/setup/configurar_suricata.sh"
     echo ""
     echo "2. Ou ajuste as permissões manualmente:"
     echo "   sudo mkdir -p /var/log/suricata"
@@ -109,10 +109,10 @@ if [ ! -f "$EVE_JSON" ]; then
 fi
 
 echo "3. Para executar o monitoramento:"
-echo "   bash monitorar_phishing_servico.sh"
+echo "   bash scripts/ops/monitorar_phishing_servico.sh"
 echo ""
 
 echo "4. Para monitoramento contínuo com alertas por e-mail:"
-echo "   bash alertas_email.sh &"
+echo "   bash scripts/ops/alertas_email.sh &"
 echo ""
 

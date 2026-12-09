@@ -3,8 +3,8 @@ RepositoryPort - Interface genérica para repositórios
 Seguindo padrão Ports & Adapters (Hexagonal Architecture)
 """
 from abc import ABC, abstractmethod
-from typing import List, Optional, TypeVar, Generic
 from datetime import datetime
+from typing import Generic, TypeVar
 
 T = TypeVar('T')
 
@@ -29,7 +29,7 @@ class RepositoryPort(ABC, Generic[T]):
         pass
     
     @abstractmethod
-    def find_by_id(self, entity_id: str) -> Optional[T]:
+    def find_by_id(self, entity_id: str) -> T | None:
         """
         Busca entidade por ID
         
@@ -46,9 +46,9 @@ class RepositoryPort(ABC, Generic[T]):
         self,
         limit: int = 100,
         offset: int = 0,
-        start_date: Optional[datetime] = None,
-        end_date: Optional[datetime] = None,
-    ) -> List[T]:
+        start_date: datetime | None = None,
+        end_date: datetime | None = None,
+    ) -> list[T]:
         """
         Busca todas as entidades com filtros opcionais
         

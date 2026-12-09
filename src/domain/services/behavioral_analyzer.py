@@ -2,17 +2,17 @@
 Interface BehavioralAnalyzer - Contrato para serviço de análise comportamental
 """
 from abc import ABC, abstractmethod
-from typing import List, Dict, Any
+from typing import Any
 
-from ..entities.event import SecurityEvent
 from ..entities.alert import Alert
+from ..entities.event import SecurityEvent
 
 
 class BehavioralAnalyzer(ABC):
     """Interface para serviço de análise comportamental e detecção de anomalias"""
     
     @abstractmethod
-    def analyze_events(self, events: List[SecurityEvent]) -> List[Alert]:
+    def analyze_events(self, events: list[SecurityEvent]) -> list[Alert]:
         """
         Analisa eventos para detectar comportamentos anômalos
         
@@ -38,7 +38,7 @@ class BehavioralAnalyzer(ABC):
         pass
     
     @abstractmethod
-    def train_model(self, training_data: List[Dict[str, Any]]) -> None:
+    def train_model(self, training_data: list[dict[str, Any]]) -> None:
         """
         Treina modelo de machine learning
         

@@ -1,16 +1,15 @@
 """
 Implementação ClamAV Scanner - Refatorada seguindo Clean Architecture e SOLID
 """
-import subprocess
 import hashlib
 import os
+import shutil
+import subprocess
 import uuid
 from datetime import datetime
-from pathlib import Path
-from typing import List, Optional
 
-from src.domain.services.file_scanner import FileScanner
 from src.domain.entities.file_scan import FileScanResult, ScanStatus
+from src.domain.services.file_scanner import FileScanner
 
 
 class ClamAVScanner(FileScanner):
@@ -22,7 +21,7 @@ class ClamAVScanner(FileScanner):
     - Dependency Inversion: Implementa interface FileScanner
     """
     
-    def __init__(self, quarantine_dir: Optional[str] = None, timeout: int = 300):
+    def __init__(self, quarantine_dir: str | None = None, timeout: int = 300):
         """
         Inicializa o scanner ClamAV
         
@@ -34,6 +33,11 @@ class ClamAVScanner(FileScanner):
         self.timeout = timeout
         self._ensure_directories()
     
+    @staticmethod
+    def _clamscan_path() -> str:
+        """Caminho absoluto do clamscan (evita depender do PATH no momento da chamada)."""
+        return shutil.which('clamscan') or 'clamscan'
+
     def _get_default_quarantine_dir(self) -> str:
         """Obtém diretório de quarentena padrão"""
         # Tenta usar diretório do sistema, fallback para local
@@ -73,7 +77,7 @@ class ClamAVScanner(FileScanner):
                     sha256_hash.update(byte_block)
             return sha256_hash.hexdigest()
         except Exception as e:
-            raise IOError(f"Erro ao calcular hash: {str(e)}")
+            raise OSError(f"Erro ao calcular hash: {str(e)}")
     
     def _execute_clamscan(self, filepath: str) -> tuple:
         """
@@ -86,8 +90,9 @@ class ClamAVScanner(FileScanner):
             Tupla (is_infected, virus_name)
         """
         try:
-            result = subprocess.run(
-                ['clamscan', '--stdout', '--no-summary', filepath],
+            # "--" impede que um arquivo chamado "-algo" seja lido como opção
+            result = subprocess.run(  # noqa: S603
+                [self._clamscan_path(), '--stdout', '--no-summary', '--', filepath],
                 capture_output=True,
                 text=True,
                 timeout=self.timeout
@@ -188,7 +193,7 @@ class ClamAVScanner(FileScanner):
                 metadata={"error": str(e)},
             )
     
-    def scan_directory(self, directory: str, recursive: bool = True) -> List[FileScanResult]:
+    def scan_directory(self, directory: str, recursive: bool = True) -> list[FileScanResult]:
         """
         Escaneia um diretório
         
@@ -206,7 +211,7 @@ class ClamAVScanner(FileScanner):
         
         try:
             if recursive:
-                for root, dirs, files in os.walk(directory):
+                for root, _dirs, files in os.walk(directory):
                     for filename in files:
                         filepath = os.path.join(root, filename)
                         if os.path.isfile(filepath):
